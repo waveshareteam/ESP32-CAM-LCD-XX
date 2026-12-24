@@ -1,0 +1,6 @@
+dependencies:
+  idf: ">=5.3"
+  # Keep the IDF 6-compatible fix in the project instead of managed_components,
+  # which is recreated by the component manager.
+  waveshare/custom_io_expander_ch32v003:
+    path: ../components/waveshare__custom_io_expander_ch32v003

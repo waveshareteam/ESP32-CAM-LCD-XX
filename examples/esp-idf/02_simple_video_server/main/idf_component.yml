@@ -1,0 +1,10 @@
+dependencies:
+  espressif/esp32-camera: "2.1.8"
+  espressif/cjson: ^1.7.19
+  espressif/mdns: ^1.0.3
+  waveshare/custom_io_expander_ch32v003:
+    version: 1.0.1
+    override_path: ../components/custom_io_expander_ch32v003
+  idf: '>=6.1.0'
+  protocol_examples_common:
+    path: ../components/protocol_examples_common

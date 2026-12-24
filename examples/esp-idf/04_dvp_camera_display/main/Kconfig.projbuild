@@ -1,0 +1,105 @@
+menu "ESP32-CAM-LCD-XX hardware"
+
+    choice LCD_MODULE
+        prompt "LCD module"
+        default LCD_MODULE_146
+        help
+            Select the screen connected to the ESP32-CAM-LCD-XX board.
+            The corresponding LCD driver, board initialization and camera
+            preview are selected together. Rebuild and flash after changing
+            this setting; the screen is not detected automatically.
+
+        config LCD_MODULE_146
+            bool "1.46-inch 412x412 (SPD2010, QSPI)"
+
+        config LCD_MODULE_147
+            bool "1.47-inch 172x320 (JD9853, SPI)"
+
+        config LCD_MODULE_154
+            bool "1.54-inch 240x240 (ST7789S, SPI)"
+
+        config LCD_MODULE_183
+            bool "1.83-inch 240x284 (ST7789P, SPI)"
+
+        config LCD_MODULE_185
+            bool "1.85-inch 360x360 (ST77916, QSPI)"
+
+        config LCD_MODULE_19
+            bool "1.9-inch 170x320 (ST7789V2, SPI)"
+
+        config LCD_MODULE_20
+            bool "2-inch 240x320 (ST7789T3, SPI)"
+
+        config LCD_MODULE_28
+            bool "2.8-inch V1 240x320 (ST7789, SPI)"
+
+        config LCD_MODULE_28_V2
+            bool "2.8-inch V2 240x320 (ST7789, SPI)"
+            help
+                Select for a module with a V2 sticker or Rev1.1 PCB marking.
+                Both revisions share LCD initialization; touch is not used.
+
+        config LCD_MODULE_35
+            bool "3.5-inch 320x480 (ST7796S, SPI)"
+    endchoice
+
+    config LCD_MODULE_NAME
+        string
+        default "1.46-inch SPD2010 (412x412)" if LCD_MODULE_146
+        default "1.47-inch JD9853 (172x320)" if LCD_MODULE_147
+        default "1.54-inch ST7789S (240x240)" if LCD_MODULE_154
+        default "1.83-inch ST7789P (240x284)" if LCD_MODULE_183
+        default "1.85-inch ST77916 (360x360)" if LCD_MODULE_185
+        default "1.9-inch ST7789V2 (170x320)" if LCD_MODULE_19
+        default "2-inch ST7789T3 (240x320)" if LCD_MODULE_20
+        default "2.8-inch V1 ST7789 (240x320)" if LCD_MODULE_28
+        default "2.8-inch V2 ST7789 (240x320)" if LCD_MODULE_28_V2
+        default "3.5-inch ST7796S (320x480)" if LCD_MODULE_35
+
+    config PREVIEW_KEEP_ASPECT
+        bool "Keep camera aspect ratio (4:3, with borders)"
+        default y
+        help
+            Align the camera's long edge with the panel's long edge. Scale
+            the complete frame to fit, keeping all four corners visible.
+            Disable to stretch the image across the entire panel.
+
+    config PREVIEW_28_PANEL_60HZ
+        bool "Use original 60 Hz panel timing on 2.8-inch LCD"
+        depends on LCD_MODULE_28 || LCD_MODULE_28_V2
+        default n
+        help
+            By default the ST7789 scans at about 39 Hz to reduce tearing
+            with 40 MHz SPI. Select the original 60 Hz timing if the panel
+            flickers. This does not change camera exposure or capture rate.
+
+    config PREVIEW_28_SCAN_FIT
+        bool "Reduce tearing with a centered 248x186 preview"
+        depends on (LCD_MODULE_28 || LCD_MODULE_28_V2) && PREVIEW_KEEP_ASPECT && !PREVIEW_28_PANEL_60HZ
+        default n
+        help
+            At 40 MHz SPI, writing 186 RGB565 pixels takes 74.4 us, close
+            to a 39 Hz panel's 74.6 us per native row. Keep the whole camera
+            image with black borders. Leave off for full-screen 320x240.
+
+    config PREVIEW_QSPI_TE
+        bool "Synchronize round LCD to QSPI_TE on GPIO12"
+        depends on LCD_MODULE_146 || LCD_MODULE_185
+        default n
+        help
+            Enable only on carriers that route the panel TE output to GPIO12.
+            Leave disabled on carriers without this connection. If no edge is
+            received the preview falls back to unsynchronized transfers.
+
+    config EXAMPLE_CAMERA_XCLK_FREQ_HZ
+        int "Camera XCLK frequency for the 1.85-inch module (Hz)"
+        depends on LCD_MODULE_185
+        default 20000000
+        range 10000000 24000000
+        help
+            Initial camera clock on GPIO2. The original 1.85-inch preview
+            uses 20 MHz and adjusts OV5640 to 16 MHz after detection.
+            Other panels start at 20 MHz. All panels switch to 14 MHz for
+            OV3640 RGB565 capture and retry at 12 or 10 MHz if needed.
+
+endmenu

@@ -1,0 +1,22 @@
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      examples:
+        description: All examples, a directory name, or a repository-relative path
+        default: all
+        type: string
+
+jobs:
+  build:
+    # Pin the shared workflow and its helper scripts to the same v1 revision.
+    uses: waveshareteam/esp32-repo-template/.github/workflows/build.yml@9751ac6e197395976359ae31e07fdb44cdd71c3a
+    with:
+      template_ref: 9751ac6e197395976359ae31e07fdb44cdd71c3a
+      examples: ${{ inputs.examples || 'all' }}
+    permissions:
+      contents: write

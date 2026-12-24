@@ -1,0 +1,41 @@
+# ESP32-WROVER module memory configuration
+CONFIG_IDF_TARGET="esp32"
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHFREQ_40M=y
+
+# Use the project partition table.
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# Quad PSRAM holds JPEG buffers, LCD frames and the round-panel coordinates.
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_SPEED_40M=y
+CONFIG_SPIRAM_BOOT_INIT=y
+CONFIG_SPIRAM_USE_CAPS_ALLOC=y
+CONFIG_SPIRAM_MEMTEST=y
+
+# Camera JPEG decoding and scaling benefit from the highest CPU clock.
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+
+# Optimize the JPEG decode, scaling loop, and SPI transaction setup for speed.
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+
+# JPEG decoding can occupy CPU1 longer than the default task watchdog period.
+# CPU0 idle-task monitoring remains enabled.
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU1=n
+
+# SCCB reuses the I2C master bus initialized by the selected board variant.
+CONFIG_SCCB_HARDWARE_I2C_DRIVER_NEW=y
+CONFIG_OV3660_SUPPORT=y
+CONFIG_OV3640_SUPPORT=y
+
+# Reserve sufficiently large PSRAM camera frame buffers for QVGA JPEG images.
+CONFIG_CAMERA_JPEG_MODE_FRAME_SIZE_CUSTOM=y
+CONFIG_CAMERA_JPEG_MODE_FRAME_SIZE=131072
+
+# Keep capture on CPU0 while the JPEG preview runs on CPU1.
+CONFIG_CAMERA_CORE0=y
+
+# Default screen; change it in ESP32-CAM-LCD-XX hardware -> LCD module.
+CONFIG_LCD_MODULE_146=y
+CONFIG_PREVIEW_KEEP_ASPECT=y

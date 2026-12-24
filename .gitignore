@@ -1,0 +1,29 @@
+# Local configurations and generated ESP-IDF files
+sdkconfig
+sdkconfig.old
+dependencies.lock
+managed_components/
+build/
+build_*/
+__pycache__/
+*.pyc
+*.elf
+*.map
+*.o
+*.a
+
+# Local Arduino network settings and editor state
+wifi_local.h
+.clangd
+.vscode/
+.idea/
+.codex/
+.DS_Store
+Thumbs.db
+
+# Packaging and validation
+/work/
+/outputs/
+/release-artifacts/
+/release-downloads/
+/release-dist/

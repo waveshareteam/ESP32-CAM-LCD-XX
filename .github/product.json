@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/waveshareteam/esp32-repo-template/v1/schema/product.schema.json",
+  "product": "ESP32-CAM-LCD-XX",
+  "product_url": "https://www.waveshare.com/",
+  "tier": 0,
+  "target": "esp32",
+  "esp_idf": { "versions": ["v6.1"] },
+  "arduino": {
+    "core": "4.0.0",
+    "fqbn": "esp32:esp32:esp32:FlashSize=16M,PartitionScheme=app3M_fat9M_16MB,PSRAM=enabled"
+  }
+}

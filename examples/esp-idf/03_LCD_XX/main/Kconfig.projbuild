@@ -1,0 +1,64 @@
+menu "ESP32-CAM-LCD-XX hardware"
+
+    choice LCD_MODULE
+        prompt "LCD module"
+        default LCD_MODULE_146
+        help
+            Select the LCD and touch module fitted to the board. Only the
+            selected module's drivers are compiled.
+
+        config LCD_MODULE_146
+            bool "1.46-inch 412x412 (SPD2010)"
+
+        config LCD_MODULE_147
+            bool "1.47-inch 172x320 (JD9853 + AXS5106L)"
+
+        config LCD_MODULE_154
+            bool "1.54-inch 240x240 (ST7789S + CST816D)"
+
+        config LCD_MODULE_185
+            bool "1.85-inch 360x360 (ST77916 + CST816S)"
+
+        config LCD_MODULE_183
+            bool "1.83-inch 240x284 (ST7789P + CST816D)"
+
+        config LCD_MODULE_19
+            bool "1.9-inch 170x320 (ST7789V2 + CST816)"
+
+        config LCD_MODULE_20
+            bool "2-inch 240x320 (ST7789T3 + CST816D)"
+
+        config LCD_MODULE_28
+            bool "2.8-inch V1 240x320 (ST7789 + CST328)"
+
+        config LCD_MODULE_28_V2
+            bool "2.8-inch V2 240x320 (ST7789 + CST3530)"
+            help
+                Select for a module with a V2 sticker or Rev1.1 PCB marking.
+
+        config LCD_MODULE_35
+            bool "3.5-inch 320x480 (ST7796S + FT6336U)"
+    endchoice
+
+    choice LCD_DISPLAY_MODE
+        prompt "Display mode"
+        default LCD_MODE_WIDGETS
+
+        config LCD_MODE_WIDGETS
+            bool "LVGL Widgets Demo"
+            select LV_USE_DEMO_WIDGETS
+            select LV_COLOR_16_SWAP if LV_COLOR_DEPTH_16 && (LCD_MODULE_146 || LCD_MODULE_185)
+            select LV_FONT_MONTSERRAT_20 if LCD_MODULE_146 || LCD_MODULE_185
+            select LV_FONT_MONTSERRAT_18
+            select LV_FONT_MONTSERRAT_12 if LCD_MODULE_147 || LCD_MODULE_154 || LCD_MODULE_183 || LCD_MODULE_19 || LCD_MODULE_20 || LCD_MODULE_28 || LCD_MODULE_28_V2
+            help
+                Fit the LVGL Widgets demo to the selected panel, including
+                touch input, the keyboard and calendar. Use a 64 KiB LVGL pool.
+
+        config LCD_MODE_IMAGES
+            bool "Image Swipe"
+            help
+                Show two full-screen photographs. Swipe left or right to switch.
+    endchoice
+
+endmenu
